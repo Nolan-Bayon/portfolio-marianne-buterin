@@ -204,7 +204,7 @@ const PROJETS = [
     categorie: "realisation",
     format: "Court métrage",
     role: "Réalisation",
-    photos: ["5.jpg", "6.jpg", "7.jpg"],
+    photos: ["5.jpg", "8.jpg", "6.jpg", "9.jpg", "7.jpg", "10.jpg"],
     couverture: "5.jpg",
     credits: [
       ["Réalisation", "Marianne Buterin"],
@@ -482,7 +482,7 @@ const PROJETS = [
     format: "Shooting",
     role: "Assistante déco",
     photos: ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg", "6.jpg", "7.jpg", "8.jpg"],
-    couverture: "7.jpg",
+    couverture: "1.jpg",
     credits: [
       ["Direction artistique et déco", "Zoé Richard Delmas"],
       ["Assistante déco", "Marianne Buterin"],

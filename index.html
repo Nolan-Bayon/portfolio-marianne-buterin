@@ -523,9 +523,8 @@ function renderAbout(){
   $("#s-a-propos").innerHTML=`<header class="shead rv"><span class="num">00</span><h2 id="t-about">${esc(LANG==="en"?u("about"):(ABOUT.titre||u("about")))}</h2><span class="cnt">${u("universe")}</span></header>
   <div class="about"><div class="txt rv">${(ABOUT.texte||[]).map(t=>`<p>${esc(tr(t))}</p>`).join("")}<div class="rowb"><a class="btn" href="#/realisation">${u("seeWork")}</a>${EMAIL?`<a class="btn" href="#/contact">${u("getInTouch")}</a>`:""}</div></div>
   <div class="collage" id="collage">${imgs.map((m,i)=>{const [l,t,w,r,ar]=m.spot;const tag=m.p&&hasFilm(m.p)?"a":"div";
-    const extra=[1,6].includes(i)?'<i class="bow"></i>':i===7?'<i class="tape"></i>':"";
-    return `<${tag} class="pola${[0,4,8].includes(i)?" trim":""}" ${tag==="a"?`href="${url(m.p)}"`:""} style="left:${l}%;top:${t}%;width:${w}%;--r:${r}deg;--ar:${ar};z-index:${SPOTS.length-i};transition-delay:${i*90}ms">${extra}<img src="${m.src}" alt="${m.p?esc(m.p.title):""}" loading="lazy"><span>${m.p?esc(m.p.title):""}</span></${tag}>`}).join("")}
-    ${DECO.map(([k,l,t,w,h,r])=>`<i class="deco ${k}" style="left:${l}%;top:${t}%;width:${w}%;${h?`height:${h}%;`:""}--r:${r||0}deg" aria-hidden="true"></i>`).join("")}</div></div>`;
+    return `<${tag} class="pola" ${tag==="a"?`href="${url(m.p)}"`:""} style="left:${l}%;top:${t}%;width:${w}%;--r:${r}deg;--ar:${ar};z-index:${SPOTS.length-i};transition-delay:${i*90}ms"><img src="${m.src}" alt="${m.p?esc(m.p.title):""}" loading="lazy"><span>${m.p?esc(m.p.title):""}</span></${tag}>`}).join("")}
+    </div></div>`;
   $$("#collage .pola").forEach(el=>el.addEventListener("transitionend",e=>{if(e.propertyName==="opacity")el.style.transitionDelay="0ms"}));
 }
 
@@ -625,7 +624,10 @@ $("#lb").addEventListener("click",()=>$("#lb").classList.remove("on"));
 addEventListener("keydown",e=>{if(e.key==="Escape")$("#lb").classList.remove("on")});
 
 /* ---------- routeur ---------- */
-let visited=0, homeY=0, lastView="home";
+let visited=0, homeY=0, lastView="home", lastProj=null;
+/* on numérote chaque étape de navigation pour savoir si l'on est revenu en arrière */
+let navIdx=0;
+const markStep=()=>{try{history.replaceState({i:navIdx},"")}catch(e){}};
 function parse(){
   const [a,b]=location.hash.replace(/^#\/?/,"").split("/");
   if(!a) return {v:"home"};
@@ -639,16 +641,22 @@ function show(r){
   if(lastView==="home"&&r.v!=="home") homeY=scrollY;
   $$(".view").forEach(v=>v.classList.remove("on"));
   const jump=y=>{DOC.style.scrollBehavior="auto";scrollTo(0,y);DOC.style.scrollBehavior=""};
-  if(r.v==="proj"){renderProj(r.cat,r.p);$("#v-proj").classList.add("on");jump(0);
+  if(r.v==="proj"){renderProj(r.cat,r.p);$("#v-proj").classList.add("on");jump(0);lastProj=r.p;
     document.title=r.p.title+" · "+ME; lastView="proj"; navSolid(); return}
   $("#v-home").classList.add("on"); document.title=ME+" · "+tr(INFOS.sousTitre);
   const from=lastView; lastView="home"; navSolid();
+  /* « Retour » depuis un projet : on revient devant la catégorie de CE projet */
+  if(from==="proj"&&r.back&&lastProj){const el=document.getElementById("s-"+lastProj.cat);
+    if(el){requestAnimationFrame(()=>el.scrollIntoView({behavior:"auto"}));return}}
   if(r.sec){const el=document.getElementById("s-"+r.sec);
     if(el){if(from!=="home"&&homeY)jump(homeY);requestAnimationFrame(()=>el.scrollIntoView({behavior:from==="home"&&!reduce?"smooth":"auto"}));return}}
   jump(from==="proj"?homeY:0);
 }
-addEventListener("hashchange",()=>{visited++;show(parse())});
-visited=1; show(parse());
+addEventListener("hashchange",()=>{visited++;
+  const st=history.state, back=!!(st&&typeof st.i==="number"&&st.i<navIdx);
+  if(st&&typeof st.i==="number") navIdx=st.i; else {navIdx++; markStep()}
+  const r=parse(); r.back=back; show(r)});
+visited=1; markStep(); show(parse());
 
 /* ---------- curseur + glisser ---------- */
 const cur=$(".cur");let cx=0,cy=0,tx=0,ty=0;
