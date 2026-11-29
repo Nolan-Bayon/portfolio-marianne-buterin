@@ -524,7 +524,7 @@ const PROJETS = [
     format: "Shooting",
     role: "Déco",
     photos: ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg", "6.jpg", "7.jpg", "8.jpg", "9.jpg"],
-    couverture: "1.jpg",
+    couverture: "2.jpg",
     credits: [
       ["Photographie", "Joyce"],
       ["Déco", "Marianne Buterin, Zoé Richard Delmas"],
