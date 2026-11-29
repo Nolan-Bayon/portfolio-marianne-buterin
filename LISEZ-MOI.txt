@@ -111,6 +111,18 @@ Ce qu'il y a dans ce dossier
   restera en français dans la version anglaise.
 
 
+7 quater. LA VERSION GITHUB (lien public gratuit)
+-------------------------------------------------
+  Le site est aussi sur GitHub :
+    code    : https://github.com/Nolan-Bayon/portfolio-marianne-buterin
+    lien    : https://nolan-bayon.github.io/portfolio-marianne-buterin/
+  Pour le mettre à jour après une modification, le plus simple :
+    sur la page « code » ci-dessus > « Add file » > « Upload files »,
+    glisse le ou les fichiers modifiés (ex. contenu.js, ou les nouvelles
+    photos dans le bon dossier), puis « Commit changes ».
+  Le lien se met à jour tout seul en 1 à 2 minutes.
+
+
 8. SI LE SITE S'AFFICHE VIDE APRÈS UNE MODIFICATION
 ---------------------------------------------------
   C'est presque toujours un guillemet ou une virgule oubliée dans contenu.js.
