@@ -329,7 +329,8 @@ const PROJETS = [
     role: "Cheffe déco",
     photos: ["5.jpg", "1.jpg", "2.jpg", "3.jpg", "4.jpg", "6.jpg", "7.jpg", "8.jpg", "9.jpg", "10.jpg"],
     couverture: "5.jpg",
-    // vidéos (still 1, 2, 3) : à ajouter quand elles seront converties en .mp4 léger
+    video: "film.mp4",                // les 3 vidéos « still 1, 2, 3 » mises bout à bout
+    extrait: "extrait.mp4",
     credits: [
       ["Production", "LeCoeurProd"],
       ["Réalisation", "Sam Aubin"],

@@ -3,6 +3,10 @@ site-a-mettre-en-ligne/
 __MACOSX/
 transfer-marianne/
 photos/Bad birthday/
+*.mov
+*.MOV
+photos/master marianne/
+photos/Serie Nikon*/
 photos/VIZUALIZER Elina/
 photos/Shoot Curated Chaos/
 .DS_Store
