@@ -309,7 +309,7 @@ const PROJETS = [
   },
   {
     dossier: "visualizer-elina",       // visualizer réalisé par Elina Appadoo (≠ Visualizer d'Elisa)
-    titre: "Visualizer Elina",
+    titre: "Visualizer d'Elina",
     categorie: "clips",
     format: "Visualizer",
     artiste: "Maeva Fisher",
