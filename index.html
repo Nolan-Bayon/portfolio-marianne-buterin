@@ -596,6 +596,7 @@ $("#langBtn").addEventListener("click",()=>{
 /* ---------- page projet ---------- */
 function crumbs(parts){return `<nav class="crumbs" aria-label="Fil d'Ariane">${parts.map(([t,h],i)=>i<parts.length-1?`<a href="${h}">${esc(t)}</a><span>/</span>`:`<b>${esc(t)}</b>`).join("")}</nav>`}
 function renderProj(cat,p){
+  $$("#v-proj video").forEach(v=>{try{v.pause()}catch(e){}});
   const films=PROJECTS.filter(hasFilm), nxt=films[(films.indexOf(p)+1)%films.length];
   const head=`<div class="page-head"><button class="back" type="button" id="backBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${u("back")}</button>${crumbs([[u("home"),"#/"],[catName(cat),"#/"+cat.id],[p.title,url(p)]])}<h1>${esc(p.title)}</h1><p>${p.artist?esc(p.artist)+" · ":""}${esc(tr(p.role))}</p></div>`;
   $("#v-proj").innerHTML=`
@@ -639,6 +640,9 @@ function parse(){
 }
 function show(r){
   if(lastView==="home"&&r.v!=="home") homeY=scrollY;
+  /* on quitte la page : la vidéo du projet s'arrête (image et son) */
+  $$("#v-proj video").forEach(v=>{try{v.pause();v.removeAttribute("src");v.load()}catch(e){}});
+  try{if(document.fullscreenElement&&document.fullscreenElement.tagName==="VIDEO")fsOff()}catch(e){}
   $$(".view").forEach(v=>v.classList.remove("on"));
   const jump=y=>{DOC.style.scrollBehavior="auto";scrollTo(0,y);DOC.style.scrollBehavior=""};
   if(r.v==="proj"){renderProj(r.cat,r.p);$("#v-proj").classList.add("on");jump(0);lastProj=r.p;
