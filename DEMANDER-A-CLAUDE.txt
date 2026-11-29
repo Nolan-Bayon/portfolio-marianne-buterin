@@ -1,0 +1,51 @@
+COMMENT FAIRE MODIFIER LE SITE PAR CLAUDE (version gratuite OK)
+================================================================
+
+1. Ouvre une nouvelle conversation sur claude.ai
+2. Joins le fichier contenu.js (il est dans ce dossier)
+3. Joins les nouvelles photos / vidéos s'il y en a
+4. Copie-colle le message ci-dessous, et écris ta demande à la fin
+5. Claude te renvoie un nouveau contenu.js : remplace l'ancien par
+   celui-ci, range les photos comme il te l'indique, puis glisse
+   tout le dossier sur Netlify (onglet « Deploys » de ton site)
+
+
+------------------- MESSAGE À COPIER-COLLER -------------------
+
+Bonjour Claude. Je joins le fichier contenu.js de mon site portfolio.
+C'est un site statique hébergé sur Netlify. Tout le contenu est dans
+contenu.js : INFOS (nom, sous-titre, Instagram, email), A_PROPOS
+(texte + images du collage), CATEGORIES, PROJETS et ACCUEIL.
+Le fichier index.html ne doit jamais être modifié.
+
+Comment le site fonctionne :
+- Chaque projet a un dossier dans « photos/ », au nom égal à son
+  champ « dossier » (minuscules, sans accent ni espace, avec des tirets).
+- « photos » liste les fichiers de ce dossier, dans l'ordre d'affichage.
+  Ils s'appellent 1.jpg, 2.jpg, 3.jpg…
+- « couverture » est l'image principale du projet (facultatif).
+- « video » est un fichier .mp4 du même dossier, nommé film.mp4 (facultatif).
+- « categorie » vaut : realisation, clips, courts-metrages, pub ou shootings.
+- « credits » est une liste de ["Poste", "Nom"].
+- ACCUEIL liste les images plein écran de la page de garde :
+  ["dossier", "photo"] ou ["dossier", "photo", "photo"] (deux côte à côte).
+- A_PROPOS.univers liste les images du collage : "dossier/photo".
+
+Ce que j'attends de toi :
+1. Fais la modification demandée dans contenu.js, sans toucher au reste.
+2. Vérifie que le fichier reste du JavaScript valide (guillemets,
+   virgules, crochets).
+3. Renvoie-moi le fichier contenu.js COMPLET, à télécharger.
+4. Si j'ai joint des photos : renomme-les 1.jpg, 2.jpg… et réduis-les
+   à 1800 px maximum (moins de 1 Mo chacune) si tu peux, puis
+   renvoie-les-moi. Dis-moi précisément dans quel dossier les ranger,
+   par ex. « crée le dossier photos/melusine/ et mets-y 1.jpg à 5.jpg ».
+5. Explique-moi la suite en étapes très simples : je ne suis pas à
+   l'aise avec l'informatique.
+
+Ma demande :
+[écris ici, par ex. « Ajoute des photos au projet Mélusine », ou
+« Ajoute un nouveau projet "Nom du projet" dans Shootings, avec ces
+crédits : … », ou « Change mon email en … »]
+
+----------------------------------------------------------------

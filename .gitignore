@@ -1,0 +1,12 @@
+# Ce qui n'a pas à aller sur GitHub
+site-a-mettre-en-ligne/
+__MACOSX/
+transfer-marianne/
+.claude/
+*.zip
+*.pdf
+index-avant-modifs.html
+index-ancien-*.html
+contenu-ancien-*.js
+Thumbs.db
+.DS_Store

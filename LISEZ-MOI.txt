@@ -1,0 +1,128 @@
+SITE DE MARIANNE BUTERIN : MODE D'EMPLOI
+==========================================
+
+Ce qu'il y a dans ce dossier
+----------------------------
+  index.html     le site lui-même : NE PAS MODIFIER
+  contenu.js     tous les textes, crédits et listes de photos : C'EST ICI QU'ON MODIFIE
+  photos/        un sous-dossier par projet, avec ses photos et vidéos
+  LISEZ-MOI.txt  ce guide
+
+
+1. METTRE LE SITE EN LIGNE (la première fois)
+---------------------------------------------
+  1. Va sur https://app.netlify.com/drop
+  2. Crée un compte gratuit (avec ton email ou Google).
+  3. Glisse TOUT le dossier « marianne-buterin-site » dans la page.
+  4. Attends 30 secondes : le site est en ligne.
+  5. Dans « Site configuration » > « Change site name », mets par exemple
+     « marianne-buterin ». Le lien devient : marianne-buterin.netlify.app
+
+
+2. METTRE À JOUR LE SITE APRÈS UNE MODIFICATION
+-----------------------------------------------
+  1. Modifie les fichiers sur ton ordinateur (voir plus bas).
+  2. Sur Netlify, ouvre le site > onglet « Deploys ».
+  3. Glisse à nouveau TOUT le dossier dans la zone « Drag and drop ».
+  Le lien ne change pas.
+
+
+3. CHANGER UN TEXTE OU UN CRÉDIT
+--------------------------------
+  Ouvre contenu.js avec un éditeur de texte :
+    - Mac : clic droit > Ouvrir avec > TextEdit
+      (puis menu Format > « Convertir au format texte » si besoin)
+    - PC : clic droit > Ouvrir avec > Bloc-notes
+  Cherche le texte (Cmd+F ou Ctrl+F), modifie-le, enregistre.
+
+  Règles :
+    - garde les guillemets "..." autour du texte ;
+    - garde la virgule à la fin de la ligne.
+
+  Exemple, ajouter un crédit :
+      credits: [
+        ["Réalisation", "Marianne Buterin"],
+        ["Chef opérateur", "Milo Mendelson"],      ← ligne ajoutée
+      ],
+
+
+4. AJOUTER DES PHOTOS À UN PROJET QUI EXISTE
+--------------------------------------------
+  1. Mets la photo dans son dossier, par ex. photos/joyce/
+     Nomme-la simplement : 10.jpg, 11.jpg… (pas d'accents ni d'espaces)
+  2. Dans contenu.js, trouve le projet et ajoute le nom à la liste :
+       photos: ["1.jpg", "2.jpg", …, "9.jpg", "10.jpg"],
+  Conseil : des photos en .jpg de moins de 1 Mo chacune pour que le site
+  reste rapide (sur Mac : Aperçu > Exporter > qualité moyenne).
+
+
+5. AJOUTER UN NOUVEAU PROJET
+----------------------------
+  1. Crée un dossier dans photos/, par ex. photos/piece-of-cake/
+     et mets-y les photos : 1.jpg, 2.jpg, 3.jpg…
+  2. Dans contenu.js, copie un bloc projet existant, de « { » à « }, »,
+     colle-le à l'endroit voulu, et change les infos :
+
+  {
+    dossier: "piece-of-cake",
+    titre: "Piece of Cake",
+    categorie: "shootings",
+    format: "Shooting",
+    role: "Direction artistique et déco",
+    photos: ["1.jpg", "2.jpg", "3.jpg"],
+    credits: [
+      ["Direction artistique et déco", "Marianne Buterin, Zoé Richard Delmas"],
+      ["Photographie", "Lisa Miquet"],
+    ],
+  },
+
+  Catégories possibles : realisation, clips, courts-metrages, pub, shootings, polaroids
+
+
+6. AJOUTER UNE VIDÉO
+--------------------
+  Mets un fichier .mp4 dans le dossier du projet, par ex. film.mp4,
+  puis ajoute dans le bloc du projet :   video: "film.mp4",
+  Garde des vidéos de moins de 50 Mo (Netlify accepte plus, mais le site
+  sera lent). Pour un film long, le mieux est Vimeo ou YouTube.
+
+
+7. CHANGER LES PHOTOS DE LA PAGE DE GARDE
+-----------------------------------------
+  Tout en bas de contenu.js, la liste ACCUEIL. Une ligne = une image :
+    ["trash", "3.jpg"],                  → une image plein écran
+    ["anatheme", "2.jpg", "4.jpg"],      → deux images côte à côte
+  Choisis des images nettes et grandes : elles s'affichent en plein écran.
+
+
+7 bis. CHANGER LE TEXTE « À PROPOS » ET LE COLLAGE
+--------------------------------------------------
+  Dans contenu.js, le bloc A_PROPOS (en haut) :
+    texte   : un paragraphe par ligne ;
+    univers : les 9 images du collage, écrites "dossier/photo",
+              par ex. "joyce/2.jpg". Chaque image renvoie à son projet.
+
+
+7 ter. LA VERSION ANGLAISE
+-------------------------
+  Dans contenu.js, le bloc ANGLAIS : à gauche le texte français exact,
+  à droite sa traduction. Si tu changes un texte français (par ex. le
+  texte À propos), recopie-le aussi à gauche dans ANGLAIS, sinon il
+  restera en français dans la version anglaise.
+
+
+8. SI LE SITE S'AFFICHE VIDE APRÈS UNE MODIFICATION
+---------------------------------------------------
+  C'est presque toujours un guillemet ou une virgule oubliée dans contenu.js.
+  Vérifie la dernière ligne modifiée.
+  Sinon : envoie contenu.js à Claude (la version gratuite suffit) en disant
+  « mon site ne s'affiche plus, trouve l'erreur dans ce fichier ».
+
+
+ASTUCE : FAIRE FAIRE LES MODIFS PAR CLAUDE
+------------------------------------------
+  Le plus simple : suis le fichier DEMANDER-A-CLAUDE.txt (message prêt à copier-coller).
+  Envoie le fichier contenu.js à Claude avec ta demande, par ex. :
+  « Ajoute le projet Mélusine avec 5 photos 1.jpg à 5.jpg dans clips ».
+  Il te renvoie le fichier corrigé ; tu remplaces l'ancien et tu
+  re-glisses le dossier sur Netlify.
