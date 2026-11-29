@@ -14,7 +14,7 @@
 
 const INFOS = {
   nom: "Marianne Buterin",
-  sousTitre: "Réalisatrice & Set Design",
+  sousTitre: "Réalisation & Set Design",
   instagram: "https://www.instagram.com/marianne.btr/",
   email: "marianne.buterin@gmail.com",
 };
@@ -61,7 +61,7 @@ const A_PROPOS = {
    Les titres des projets et les noms des personnes ne sont pas traduits.     */
 const ANGLAIS = {
   // sous-titre et à propos
-  "Réalisatrice & Set Design": "Director & Set Designer",
+  "Réalisation & Set Design": "Directing & Set Design",
   // À propos, version réalisation (celle affichée)
   "J'aime imaginer et réaliser des univers qui racontent quelque chose, donner vie à des idées à travers l'image, l'atmosphère et la mise en scène.":
     "I love imagining and directing worlds that tell a story, bringing ideas to life through image, atmosphere and staging.",
@@ -320,7 +320,11 @@ const PROJETS = [
     dossier: "bad-birthday",
     titre: "Bad Birthday",
     categorie: "courts-metrages",
+    format: "Court métrage",
     role: "Cheffe déco",
+    photos: ["5.jpg", "1.jpg", "2.jpg", "3.jpg", "4.jpg", "6.jpg", "7.jpg", "8.jpg", "9.jpg", "10.jpg"],
+    couverture: "5.jpg",
+    // vidéos (still 1, 2, 3) : à ajouter quand elles seront converties en .mp4 léger
     credits: [
       ["Production", "LeCoeurProd"],
       ["Réalisation", "Sam Aubin"],
