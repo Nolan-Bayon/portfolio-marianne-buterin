@@ -118,6 +118,7 @@ const ANGLAIS = {
   "Photographie": "Photography",
   "Cheffe déco": "Production designer",
   "Cheffes déco": "Production designers",
+  "Chefs déco": "Production designers",
   "Cheffe déco et accessoiriste": "Production designer & props master",
   "Cheffe accessoiriste": "Props master",
   "Assistante déco": "Art department assistant",
@@ -424,14 +425,13 @@ const PROJETS = [
     titre: "Intérieur nuit",
     categorie: "courts-metrages",
     format: "Court métrage",
-    role: "",                         // ← à compléter quand on aura les noms (ex. "Cheffe déco")
+    role: "Cheffe déco",
     photos: ["3.jpg", "1.jpg", "2.jpg", "4.jpg", "5.jpg", "6.jpg"],
     couverture: "3.jpg",
     credits: [
-      // ← noms à compléter :
-      // ["Réalisatrice", "Nom"],
-      // ["Cheffe opératrice", "Nom"],
-      // ["Cheffes déco", "Marianne Buterin, Nom"],
+      ["Réalisatrice", "Chloé Ramperlberg"],
+      ["Cheffe opératrice", "Elise Ducroux"],
+      ["Chefs déco", "Marianne Buterin, Noé Auvinet"],
     ],
   },
   {
