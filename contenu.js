@@ -295,7 +295,7 @@ const PROJETS = [
   },
   {
     dossier: "visualizer-elisa",       // visualizer réalisé par Elisa Grosman (≠ Visualizer Elina)
-    titre: "Visualizer Delianna",
+    titre: "Visualizer de Elisa",
     categorie: "clips",
     format: "Visualizer",
     role: "Cheffe déco",
@@ -308,7 +308,7 @@ const PROJETS = [
     ],
   },
   {
-    dossier: "visualizer-elina",       // visualizer réalisé par Elina Appadoo (≠ Visualizer Delianna)
+    dossier: "visualizer-elina",       // visualizer réalisé par Elina Appadoo (≠ Visualizer de Elisa)
     titre: "Visualizer Elina",
     categorie: "clips",
     format: "Visualizer",
