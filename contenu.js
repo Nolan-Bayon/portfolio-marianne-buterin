@@ -44,7 +44,7 @@ const A_PROPOS = {
     "trash/2.jpg",
     "dentelles/1.jpg",
     "etoile-montante/5.jpg",
-    "vivienne/2.jpg",
+    "vivienne/3.jpg",
     "bagarre/1.jpg",                 // 5e = la photo au centre du collage
     "anatheme/1.jpg",
     "joyce/2.jpg",
@@ -535,10 +535,10 @@ const PROJETS = [
    Utilise des images de bonne qualité (1600 px de large minimum) :
    elles s'affichent en très grand.                                    */
 const ACCUEIL = [
+  ["theo-juice", "3.jpg"],
   ["bagarre", "1.jpg"],
   ["trash", "3.jpg"],
   ["anatheme", "1.jpg", "5.jpg"],
-  ["vivienne", "2.jpg"],
-  ["theo-juice", "3.jpg"],
+  ["vivienne", "3.jpg"],
   ["kam-cosmetic", "5.jpg"],
 ];
