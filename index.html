@@ -310,7 +310,17 @@ html.intro-played .hero .name span{animation:none}
 .next span{font-size:clamp(30px,3.4vw,52px);line-height:1.05}
 .lb{position:fixed;inset:0;z-index:95;display:none;place-items:center;background:rgba(8,9,14,.94);cursor:zoom-out;padding:24px}
 .lb.on{display:grid}
-.lb img{max-width:100%;max-height:92vh;width:auto;height:auto}
+.lb img{max-width:100%;max-height:88vh;width:auto;height:auto;cursor:default;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lbnav,.lbclose{position:absolute;display:grid;place-items:center;border-radius:50%;border:1.5px solid #fff;background:rgba(0,0,0,.35);color:#fff;cursor:pointer;transition:background .3s,color .3s}
+.lbnav{top:50%;transform:translateY(-50%);width:clamp(44px,4vw,60px);aspect-ratio:1}
+.lbnav svg{width:42%}
+.lbprev{left:clamp(10px,2vw,30px)}.lbnext{right:clamp(10px,2vw,30px)}
+.lbclose{top:clamp(10px,2vw,24px);right:clamp(10px,2vw,30px);width:42px;height:42px;font-size:26px;line-height:1}
+.lbnav:hover,.lbclose:hover{background:#fff;color:#141414}
+.lbnav[hidden]{display:none}
+.lbcount{position:absolute;bottom:clamp(10px,2vw,22px);left:50%;transform:translateX(-50%);color:#fff;font-size:15px;letter-spacing:.12em}
+.shot img{cursor:zoom-in}
+.gallery.drag .shot img{cursor:grabbing}
 
 .cur{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:100;transition:width .3s,height .3s,margin .3s}
 .cur.big{width:46px;height:46px;margin:-23px 0 0 -23px}
@@ -545,7 +555,7 @@ function renderCats(){
 
 /* ---------- 4. contact ---------- */
 function renderContact(){
-  $("#s-contact").innerHTML=`<div class="ph"><img src="photos/trash/1.jpg" alt="" loading="lazy"></div>
+  $("#s-contact").innerHTML=`<div class="ph"><img src="photos/etoile-montante/6.jpg" alt="" loading="lazy"></div>
     <div class="tx"><h2 id="t-contact">${u("contact")}</h2>
     ${EMAIL?`<a class="mail" href="mailto:${EMAIL}">${esc(EMAIL)}</a>`:""}
     <ul>${u("services").map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
@@ -617,12 +627,27 @@ function renderProj(cat,p){
     v.addEventListener("play",()=>{pl.classList.add("playing");v.controls=true});
     v.addEventListener("ended",()=>pl.classList.remove("playing"));}
   $("#backBtn").addEventListener("click",()=>{if(visited>1)history.back();else location.hash="#/"+cat.id});
-  const m=$("#mood");
-  if(m)m.addEventListener("click",e=>{const im=e.target.closest("figure img");if(!im)return;$("#lbImg").src=im.src;$("#lbImg").alt=im.alt;$("#lb").classList.add("on")});
+  /* clic sur une photo (mosaïque ou bandeau qui défile) : on l'affiche en grand */
+  const box=$("#mood")||$("#gal");
+  if(box)box.addEventListener("click",e=>{const im=e.target.closest("img");if(!im)return;
+    if(box.dataset.moved==="1")return;            /* c'était un glisser, pas un clic */
+    const all=[...box.querySelectorAll("img")]; openLb(all,all.indexOf(im))});
 }
-document.body.insertAdjacentHTML("beforeend",`<div class="lb" id="lb" role="dialog" aria-label="Image"><img id="lbImg" alt=""></div>`);
-$("#lb").addEventListener("click",()=>$("#lb").classList.remove("on"));
-addEventListener("keydown",e=>{if(e.key==="Escape")$("#lb").classList.remove("on")});
+/* visionneuse plein écran : flèches, clavier (← → Échap), clic à côté pour fermer */
+document.body.insertAdjacentHTML("beforeend",`<div class="lb" id="lb" role="dialog" aria-label="Image"><img id="lbImg" alt="">
+  <button class="lbnav lbprev" type="button" aria-label="Image précédente">${arrow("M15 5l-7 7 7 7")}</button>
+  <button class="lbnav lbnext" type="button" aria-label="Image suivante">${arrow("M9 5l7 7-7 7")}</button>
+  <button class="lbclose" type="button" aria-label="Fermer">×</button><span class="lbcount" id="lbCount"></span></div>`);
+let lbList=[], lbI=0;
+function lbShow(){const im=lbList[lbI];if(!im)return;$("#lbImg").src=im.currentSrc||im.src;$("#lbImg").alt=im.alt;
+  $("#lbCount").textContent=lbList.length>1?`${lbI+1} / ${lbList.length}`:"";
+  $$(".lbnav").forEach(b=>b.hidden=lbList.length<2)}
+function openLb(list,i){lbList=list;lbI=Math.max(0,i);lbShow();$("#lb").classList.add("on")}
+const lbStep=d=>{if(lbList.length<2)return;lbI=(lbI+d+lbList.length)%lbList.length;lbShow()};
+const lbClose=()=>$("#lb").classList.remove("on");
+$("#lb").addEventListener("click",e=>{if(e.target.closest(".lbprev"))return lbStep(-1);if(e.target.closest(".lbnext"))return lbStep(1);if(e.target.id!=="lbImg")lbClose()});
+addEventListener("keydown",e=>{if(!$("#lb").classList.contains("on"))return;
+  if(e.key==="Escape")lbClose();if(e.key==="ArrowRight")lbStep(1);if(e.key==="ArrowLeft")lbStep(-1)});
 
 /* ---------- routeur ---------- */
 let visited=0, homeY=0, lastView="home", lastProj=null;
@@ -686,8 +711,8 @@ addEventListener("keydown",e=>{if(!galKeys||!$("#v-proj").classList.contains("on
   if(e.key==="ArrowRight")galKeys(1);if(e.key==="ArrowLeft")galKeys(-1)});
 function dragScroll(el){
   if(!el)return;let down=false,sx=0,sl=0;
-  el.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;down=true;sx=e.clientX;sl=el.scrollLeft});
-  addEventListener("pointermove",e=>{if(!down)return;const d=e.clientX-sx;if(Math.abs(d)>4)el.classList.add("drag");el.scrollLeft=sl-d});
+  el.addEventListener("pointerdown",e=>{el.dataset.moved="0";if(e.pointerType!=="mouse")return;down=true;sx=e.clientX;sl=el.scrollLeft});
+  addEventListener("pointermove",e=>{if(!down)return;const d=e.clientX-sx;if(Math.abs(d)>4){el.classList.add("drag");el.dataset.moved="1"}el.scrollLeft=sl-d});
   addEventListener("pointerup",()=>{if(!down)return;down=false;el.classList.remove("drag")});
 }
 </script>

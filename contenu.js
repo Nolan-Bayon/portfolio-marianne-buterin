@@ -495,7 +495,7 @@ const PROJETS = [
     format: "Shooting",
     role: "Direction artistique et déco",
     photos: ["1.jpg", "2.jpg", "3.jpg", "4.jpg"],
-    couverture: "2.jpg",
+    couverture: "3.jpg",
     credits: [
       ["Direction artistique et déco", "Marianne Buterin"],
       ["Photographie", "Anaëlle Cherreau"],
