@@ -128,6 +128,7 @@ const ANGLAIS = {
   "Assistant déco et accessoires": "Set & props assistant",
   "Chef opérateur": "Director of photography",
   "Cheffe opératrice": "Director of photography",
+  "Réalisatrice": "Director",
   "Décor": "Set design",
   "Déco": "Set design",
   "Maquillage": "Make-up",
@@ -219,6 +220,8 @@ const PROJETS = [
     role: "Réalisation et décor",
     photos: ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg"],
     couverture: "1.jpg",
+    video: "film.mp4",                // d'après « MARIANNE MASTER.MOV »
+    extrait: "extrait.mp4",
     credits: [
       ["Réalisation", "Marianne Buterin"],
       ["Chef opérateur", "Enzo Sayag"],
@@ -414,6 +417,21 @@ const PROJETS = [
       ["Chef opérateur", "Antoine Verin"],
       ["Cheffe déco", "Marianne Buterin"],
       ["Assistante déco", "Abigaelle Lucht"],
+    ],
+  },
+  {
+    dossier: "interieur-nuit",
+    titre: "Intérieur nuit",
+    categorie: "courts-metrages",
+    format: "Court métrage",
+    role: "",                         // ← à compléter quand on aura les noms (ex. "Cheffe déco")
+    photos: ["3.jpg", "1.jpg", "2.jpg", "4.jpg", "5.jpg", "6.jpg"],
+    couverture: "3.jpg",
+    credits: [
+      // ← noms à compléter :
+      // ["Réalisatrice", "Nom"],
+      // ["Cheffe opératrice", "Nom"],
+      // ["Cheffes déco", "Marianne Buterin, Nom"],
     ],
   },
   {
