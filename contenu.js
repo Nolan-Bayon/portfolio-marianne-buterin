@@ -290,7 +290,7 @@ const PROJETS = [
     ],
   },
   {
-    dossier: "visualizer-delianna",
+    dossier: "visualizer-elisa",       // visualizer réalisé par Elisa Grosman (≠ Visualizer Elina)
     titre: "Visualizer Delianna",
     categorie: "clips",
     format: "Visualizer",
@@ -304,11 +304,16 @@ const PROJETS = [
     ],
   },
   {
-    dossier: "visualizer-elina",
+    dossier: "visualizer-elina",       // visualizer réalisé par Elina Appadoo (≠ Visualizer Delianna)
     titre: "Visualizer Elina",
     categorie: "clips",
+    format: "Visualizer",
     artiste: "Maeva Fisher",
     role: "Cheffe déco",
+    photos: ["3.jpg", "4.jpg", "5.jpg", "6.jpg", "7.jpg", "8.jpg", "1.jpg", "2.jpg"],
+    couverture: "3.jpg",
+    video: "film.mp4",                // montage : 5 secondes de chacun des 8 clips (originaux dans « VIZUALIZER Elina »)
+    extrait: "extrait.mp4",
     credits: [
       ["Artiste", "Maeva Fisher"],
       ["Réalisation", "Elina Appadoo"],
@@ -452,11 +457,13 @@ const PROJETS = [
     ],
   },
   {
-    dossier: "curated-chaos",          // pas encore de photos : n'apparaît pas sur le site
+    dossier: "curated-chaos",
     titre: "Curated Chaos",
     categorie: "shootings",
     format: "Shooting",
     role: "Assistante déco",
+    photos: ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg", "6.jpg", "7.jpg", "8.jpg"],
+    couverture: "7.jpg",
     credits: [
       ["Direction artistique et déco", "Zoé Richard Delmas"],
       ["Assistante déco", "Marianne Buterin"],
